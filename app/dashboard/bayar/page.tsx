@@ -10,6 +10,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Badge } from "@/components/ui/badge";
 import { SearchableSelect } from "@/components/ui/searchable-select";
+import { getIplMonthOptions } from "@/lib/ipl-month-options";
 
 interface JenisIuran {
   id: string;
@@ -394,14 +395,7 @@ export default function BayarIPLPage() {
     );
   }
 
-  // Generate month options for year 2026 only
-  const monthOptions = [];
-  for (let m = 0; m < 12; m++) {
-    const d = new Date(2026, m, 1);
-    const value = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
-    const label = d.toLocaleDateString("id-ID", { month: "long", year: "numeric" });
-    monthOptions.push({ value, label });
-  }
+  const monthOptions = getIplMonthOptions();
 
   return (
     <div className="max-w-2xl mx-auto">
